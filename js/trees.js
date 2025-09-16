@@ -1,3 +1,9 @@
+export function flattenTree(tree) {
+  const flattenedTree = [];
+  traverseTreeWithoutRecursion(tree, (e) => flattenedTree.push(e));
+  return flattenedTree;
+}
+
 export function traverseTreeWithoutRecursion(tree, consumer) {
   if (typeof consumer !== "function")
     throw new Error("Cannot traverse the tree without a function.");
